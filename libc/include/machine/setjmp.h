@@ -464,6 +464,11 @@ _BEGIN_STD_C
 #endif
 #endif
 
+#if defined(__alpha__)
+#define _JBLEN 18
+#define _JBTYPE unsigned long
+#endif
+
 #ifdef _JBLEN
 #ifdef _JBTYPE
 typedef _JBTYPE jmp_buf[_JBLEN];

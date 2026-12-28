@@ -583,6 +583,13 @@ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 #endif
 #endif
 
+#if defined(__alpha__)
+#define __IEEE_LITTLE_ENDIAN
+#ifndef _SOFT_FLOAT
+#define _SUPPORTS_ERREXCEPT
+#endif
+#endif
+
 /* Figure out if long double is the same size as double. If the system
  * doesn't provide long double, then those values will be undefined
  * and cpp will substitute 0 for them in the test

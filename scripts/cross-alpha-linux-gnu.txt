@@ -1,0 +1,31 @@
+[binaries]
+c = ['alpha-linux-gnu-gcc']
+cpp = ['alpha-linux-gnu-g++']
+ar = 'alpha-linux-gnu-ar'
+as = 'alpha-linux-gnu-as'
+ld = 'alpha-linux-gnu-ld'
+nm = 'alpha-linux-gnu-nm'
+strip = 'alpha-linux-gnu-strip'
+# only needed to run tests
+exe_wrapper = ['env', 'run-alpha']
+
+[host_machine]
+system = 'none'
+cpu_family = 'alpha'
+cpu = 'ev56'
+endian = 'little'
+
+[built-in options]
+c_args = ['-ffreestanding', '-static', '-mieee', '-mlong-double-64']
+
+[properties]
+link_args = ['-static', '-lgcc']
+needs_exe_wrapper = true
+skip_sanity_check = true
+default_flash_addr = '0x20000000'
+default_flash_size = '0x00200000'
+default_ram_addr   = '0x20200000'
+default_ram_size   = '0x01000000'
+crt0_default       = 'crt0-semihost'
+oslib_default      = 'semihost'
+link_spec          = '--build-id=none'

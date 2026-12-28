@@ -1,0 +1,6 @@
+#!/bin/sh
+exec "$(dirname "$0")"/do-configure alpha-linux-gnu \
+    -Dtests-cdefs=false \
+    -Dtests-enable-posix-io=false \
+    -Dtests-enable-stack-protector=false \
+    "$@"
