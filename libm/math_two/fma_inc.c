@@ -154,7 +154,7 @@ name(fma)(float_t x, float_t y, float_t z)
                         hi = name(nextafter)(hi, (float_t)INFINITY * lo);
                 }
                 FENV_RESTORE;
-#ifdef FENV_HAS_EXCEPTIONS
+#ifdef FE_INEXACT
                 if (inexact)
                     feraiseexcept(FE_INEXACT);
 #endif
@@ -169,7 +169,7 @@ name(fma)(float_t x, float_t y, float_t z)
     }
 
     hi = ldexp_no_errno_f(hi, e);
-#ifdef FENV_HAS_EXCEPTIONS
+#ifdef FE_UNDERFLOW
     /* An inexact result smaller than the smallest normal has underflowed */
     if (inexact && name(fabs)(hi) < FLOAT_MIN)
         feraiseexcept(FE_UNDERFLOW);
