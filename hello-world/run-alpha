@@ -1,0 +1,16 @@
+#!/bin/sh
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+
+# select the program
+elf=hello-world-alpha.elf
+
+case $1 in
+    *.elf)
+	elf="$1"
+	shift
+	;;
+esac
+
+exec "$(dirname "$0")"/../scripts/run-alpha "$elf" "$@"

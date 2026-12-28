@@ -44,11 +44,16 @@ CXX_ARM=arm-none-eabi-g++ $(CFLAGS) -march=armv7-m
 CC_AARCH64=aarch64-none-elf-gcc $(CFLAGS)
 CXX_AARCH64=aarch64-none-elf-g++ $(CFLAGS)
 
+CC_ALPHA=alpha-linux-gnu-gcc $(CFLAGS) -mcpu=ev67 -mieee -mlong-double-64
+CXX_ALPHA=alpha-linux-gnu-g++ $(CFLAGS) -mcpu=ev67 -mieee -mlong-double-64
+
 all: \
 	hello-world-arm.elf hello-world-aarch64.elf \
 	hello-world-riscv.elf hello-world-native.elf \
+	hello-world-alpha.elf \
 	hello-worldpp-arm.elf hello-worldpp-aarch64.elf \
 	hello-worldpp-riscv.elf hello-worldpp-native.elf \
+	hello-worldpp-alpha.elf \
 	printf.elf printf-float.elf printf-long.elf \
 	printf-int.elf printf-min.elf
 
@@ -60,6 +65,9 @@ hello-world-aarch64.elf: hello-world.c
 
 hello-world-riscv.elf: hello-world.c
 	$(CC_RISCV) -O2 -o $@ $^ -Wl,-Map=hello-world-riscv.map
+
+hello-world-alpha.elf: hello-world.c
+	$(CC_ALPHA) -O2 -o $@ $^ -Wl,-Map=hello-world-alpha.map
 
 hello-world-native.elf: hello-world.c
 	cc -O2 -o $@ $^
@@ -90,6 +98,9 @@ hello-worldpp-aarch64.elf:  hello-worldpp.cpp
 
 hello-worldpp-riscv.elf:  hello-worldpp.cpp
 	$(CXX_RISCV) -O2 -Wl,-Map=hello-worldpp-riscv.map -o $@ $^
+
+hello-worldpp-alpha.elf:  hello-worldpp.cpp
+	$(CXX_ALPHA) -O2 -Wl,-Map=hello-worldpp-riscv.map -o $@ $^
 
 clean:
 	rm -f *.elf *.map
